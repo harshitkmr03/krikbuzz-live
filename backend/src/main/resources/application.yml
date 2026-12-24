@@ -1,0 +1,78 @@
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript,image/svg+xml
+
+spring:
+  application:
+    name: krikbuzz-live
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./data/krikbuzz;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:10}
+      minimum-idle: 2
+      connection-timeout: 10000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+
+  data:
+    redis:
+      url: ${REDIS_URL:}
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  instance-id: ${INSTANCE_ID:instance-1}
+  cors-origin: ${CORS_ORIGIN:*}
+  jwt:
+    secret: ${JWT_SECRET:krikbuzz-dev-secret-change-in-production-at-least-32-characters-long!}
+    expiration-ms: ${JWT_EXPIRATION_MS:604800000}
+  admin:
+    email: ${ADMIN_EMAIL:admin@krikbuzz.live}
+    password: ${ADMIN_PASSWORD:Admin@12345}
+    name: ${ADMIN_NAME:Match Admin}
+  simulator:
+    enabled: ${SIMULATOR_ENABLED:true}
+    match-id: ${SIMULATOR_MATCH_ID:demo}
+    interval-ms: ${SIMULATOR_INTERVAL_MS:2800}
+    loop-pause-ms: ${SIMULATOR_LOOP_PAUSE_MS:10000}
+  redis:
+    enabled: ${REDIS_ENABLED:false}
+    url: ${REDIS_URL:}
+    channel: ${REDIS_CHANNEL:krikbuzz:events}
+  ai:
+    gemini-api-key: ${GEMINI_API_KEY:}
+    gemini-model: ${GEMINI_MODEL:gemini-2.0-flash}
+    timeout-ms: ${AI_TIMEOUT_MS:5500}
+  chat:
+    max-messages: ${CHAT_MAX_MESSAGES:5}
+    window-seconds: ${CHAT_WINDOW_SECONDS:10}
+  push:
+    vapid-public-key: ${VAPID_PUBLIC_KEY:}
+    vapid-private-key: ${VAPID_PRIVATE_KEY:}
+    subject: ${VAPID_SUBJECT:mailto:admin@krikbuzz.live}
+
+logging:
+  level:
+    root: INFO
+    com.krikbuzz: INFO
