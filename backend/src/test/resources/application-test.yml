@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:krikbuzz_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  instance-id: test-instance
+  jwt:
+    secret: test-secret-key-for-junit-tests-minimum-32-characters-long!
+  simulator:
+    enabled: false
+  redis:
+    enabled: false
+  ai:
+    gemini-api-key: ""
