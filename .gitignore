@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+backend/target/
+backend/src/main/resources/static/
+frontend/dist/
+data/
+.env
+.env.local
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.log
+coverage/
+.DS_Store
+Thumbs.db
