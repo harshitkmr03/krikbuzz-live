@@ -1,5 +1,7 @@
 # Krikbuzz Live
 
+> **Live Demo:** **[https://krikbuzz-live-pqsz.onrender.com](https://krikbuzz-live-pqsz.onrender.com)** · **GitHub:** [harshitkmr03/krikbuzz-live](https://github.com/harshitkmr03/krikbuzz-live)
+
 A real-time, mobile-first cricket match centre with raw WebSocket fan-out, gap-free reconnect replay, over predictions, AI-moderated fan chat, and grounded Gemini AI commentary & Q&A.
 
 Built as a **Java 21 + Spring Boot 3 modular monolith** serving a **React 18 + Vite + Tailwind CSS** PWA from a **single Docker image** (one HTTPS/WSS URL for API, WebSockets, UI, and the always-live `demo` match simulator).
@@ -117,7 +119,8 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for system design, data model, replay a
 - **Manhattan Chart:** Pure HTML/CSS Runs-Per-Over bar chart with wicket dots inside the full Scorecard modal.
 - **Verified Benchmarks:**
   - **Backend Suite (`mvn test`):** `11 / 11` JUnit 5 + MockMvc tests passing.
-  - **50-Client WS Load Test (`scripts/ws-load-test.mjs`):** `50/50` received every live ball (`p50 = 34 ms`, `p95 = 115 ms`, Ball #19 `max = 19 ms` — well under `1,000 ms`), and `10/10` reconnecting clients replayed missed balls strictly in order.
+  - **Local 50-Client WS Load Test (`scripts/ws-load-test.mjs`):** `50/50` received every live ball (`p50 = 34 ms`, `p95 = 115 ms`, Ball #19 `max = 19 ms`), and `10/10` reconnecting clients replayed missed balls strictly in order.
+  - **Live Production Test (Render + Neon PostgreSQL, `wss://krikbuzz-live-pqsz.onrender.com`):** `50/50` concurrent WebSocket clients connected and received every live delivery (**`SEQ #14` fan-out spread `103 ms`**, **`SEQ #15` fan-out spread `3 ms`**), `10/10` reconnecting clients replayed strictly in order, real **`gemini-flash-lite-latest`** commentary & `gemini-verified` Ask the Match live, chat moderation `422` & rate-limit `429` verified, and `0` console errors.
 
 ---
 

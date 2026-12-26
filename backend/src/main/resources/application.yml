@@ -62,8 +62,8 @@ app:
     channel: ${REDIS_CHANNEL:krikbuzz:events}
   ai:
     gemini-api-key: ${GEMINI_API_KEY:}
-    gemini-model: ${GEMINI_MODEL:gemini-2.0-flash}
-    timeout-ms: ${AI_TIMEOUT_MS:5500}
+    gemini-model: ${GEMINI_MODEL:gemini-flash-lite-latest}
+    timeout-ms: ${AI_TIMEOUT_MS:8000}
   chat:
     max-messages: ${CHAT_MAX_MESSAGES:5}
     window-seconds: ${CHAT_WINDOW_SECONDS:10}
